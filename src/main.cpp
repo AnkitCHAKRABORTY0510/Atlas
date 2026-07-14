@@ -19,7 +19,7 @@ int main()
     atlas::ir::IRLoader loader;
 
     //loading .ll file
-    auto module = loader.load("../test_programs/hello.ll", context);
+    auto module = loader.load("../test_programs/simple-program.ll", context);
     
     atlas::analysis::ModuleAnalyzer analyzer;//load the module
     analyzer.analyze(*module);//call analyzer
