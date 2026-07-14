@@ -7,6 +7,7 @@
 #include <llvm/IR/LLVMContext.h>
 #include "atlas/ir/IRLoader.hpp"
 #include "atlas/analysis/ModuleAnalyzer.hpp"
+#include "atlas/analysis/InstructionAnalyzer.hpp"
 
 
 int main()
@@ -17,12 +18,15 @@ int main()
     llvm::SMDiagnostic error;
     llvm::LLVMContext context;
     atlas::ir::IRLoader loader;
+    atlas::analysis::ModuleAnalyzer analyzer;//load the module
+    atlas::analysis::InstructionAnalyzer instructionAnalyzer;//load the module
 
     //loading .ll file
     auto module = loader.load("../test_programs/simple-program.ll", context);
     
-    atlas::analysis::ModuleAnalyzer analyzer;//load the module
+    
     analyzer.analyze(*module);//call analyzer
+    instructionAnalyzer.analyze(*module);
     
 
     return 0;

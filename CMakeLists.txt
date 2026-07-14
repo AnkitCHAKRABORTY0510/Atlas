@@ -23,6 +23,7 @@ add_executable(atlas
     src/main.cpp
     src/ir/IRLoader.cpp
     src/analysis/ModuleAnalyzer.cpp
+    src/analysis/InstructionAnalyzer.cpp
 )
 
 target_include_directories(atlas
