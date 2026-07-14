@@ -6,12 +6,13 @@
 #include <llvm/Support/raw_ostream.h>
 #include <llvm/IR/LLVMContext.h>
 #include "atlas/ir/IRLoader.hpp"
+#include "atlas/analysis/ModuleAnalyzer.hpp"
 
 
 int main()
 {
     std::cout << "Atlas-Static Analysis Platform\n";
-    llvm::outs() << "Hello from LLVM---LLVM--working!\n";
+    // llvm::outs() << "Hello from LLVM---LLVM--working!\n";
 
     llvm::SMDiagnostic error;
     llvm::LLVMContext context;
@@ -19,6 +20,10 @@ int main()
 
     //loading .ll file
     auto module = loader.load("../test_programs/hello.ll", context);
+    
+    atlas::analysis::ModuleAnalyzer analyzer;//load the module
+    analyzer.analyze(*module);//call analyzer
+    
 
     return 0;
 }

@@ -22,6 +22,7 @@ message(STATUS "LLVM Version : ${LLVM_PACKAGE_VERSION}")
 add_executable(atlas
     src/main.cpp
     src/ir/IRLoader.cpp
+    src/analysis/ModuleAnalyzer.cpp
 )
 
 target_include_directories(atlas

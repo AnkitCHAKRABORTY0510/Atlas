@@ -17,7 +17,7 @@ namespace atlas::ir
         }
         
         llvm::outs() << "Successfully loaded LLVM IR!\n";
-        llvm::outs() << "Module Name: " << module->getName() << "\n";
+        // llvm::outs() << "Module Name: " << module->getName() << "\n";
         
         return module;
     }

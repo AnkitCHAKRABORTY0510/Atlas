@@ -1,3 +1,4 @@
+// clang -S -emit-llvm ../test_programs/hello.c -o ../test_programs/hello.ll
 #include <stdio.h>
 
 int main() {
@@ -9,3 +10,4 @@ int main() {
 
     return 0;
 }
+

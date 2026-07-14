@@ -6,17 +6,15 @@
 #include <llvm/IR/Module.h>
 #include <llvm/IR/LLVMContext.h>
 
-namespace atlas::ir
-{
+namespace atlas::ir{
 
-class IRLoader
-{
-public:
-    IRLoader() = default;
+class IRLoader{
+    public:
+        IRLoader() = default;
 
-    std::unique_ptr<::llvm::Module>
-    load(const std::string& filePath,::llvm::LLVMContext& context);
-};
+        std::unique_ptr<::llvm::Module>
+        load(const std::string& filePath,::llvm::LLVMContext& context);
+    };
 
 } // namespace atlas::llvm
 
