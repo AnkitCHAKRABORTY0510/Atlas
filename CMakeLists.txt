@@ -31,6 +31,9 @@ add_executable(atlas
     
     src/graph/CFGPrinter.cpp
     src/graph/ControlFlowGraph.cpp
+    src/graph/TraversalPrinter.cpp
+
+    src/algorithms/GraphTraversal.cpp
 )
 
 target_include_directories(atlas
