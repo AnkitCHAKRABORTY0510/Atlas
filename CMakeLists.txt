@@ -27,8 +27,9 @@ add_executable(atlas
     src/analysis/ModuleAnalyzer.cpp
     src/analysis/InstructionAnalyzer.cpp
     src/analysis/DefUseAnalyzer.cpp
-    src/analysis/CFGAnalyzer.cpp
+    src/analysis/CFGBuilder.cpp
     
+    src/graph/CFGPrinter.cpp
     src/graph/ControlFlowGraph.cpp
 )
 
