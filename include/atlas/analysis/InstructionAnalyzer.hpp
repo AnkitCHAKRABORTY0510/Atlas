@@ -2,7 +2,7 @@
 
 #include <llvm/IR/BasicBlock.h>
 #include <llvm/IR/Function.h>
-#include <llvm/IR/Instruction.h>
+#include <llvm/IR/Instructions.h>
 #include <llvm/IR/Module.h>
 
 namespace atlas::analysis{
@@ -16,6 +16,7 @@ class InstructionAnalyzer{
         void printBasicBlock(const ::llvm::BasicBlock& basicBlock) const;
         void printInstruction(const ::llvm::Instruction& instruction) const;
         void printOperand(const ::llvm::Value* value,unsigned index) const;
+        void printInstructionClass(const ::llvm::Instruction& instruction) const;
     };
 
 } // namespace atlas::analysis

@@ -3,7 +3,7 @@
 #include <llvm/IR/Value.h>
 #include <llvm/IR/Argument.h>
 #include <llvm/IR/Constant.h>
-#include <llvm/IR/Instruction.h>
+#include <llvm/IR/Instructions.h>
 
 namespace atlas::analysis{
 
@@ -54,7 +54,10 @@ namespace atlas::analysis{
         llvm::outs()<< "    Type        : ";
 
         instruction.getType()->print(llvm::outs());
-
+        
+        llvm::outs() << "\n";
+        
+        printInstructionClass(instruction);
         llvm::outs() << "\n";
 
         for (unsigned i = 0; i < instruction.getNumOperands(); ++i)
@@ -94,6 +97,140 @@ namespace atlas::analysis{
         llvm::outs()<< "            Type : ";
 
         value->getType()->print(llvm::outs());
+        llvm::outs() << "\n";
+    }
+
+    void InstructionAnalyzer::printInstructionClass(const llvm::Instruction& instruction) const{
+        llvm::outs() << "    LLVM Class  : ";
+
+        if (llvm::isa<llvm::AllocaInst>(instruction))
+        {
+            llvm::outs() << "AllocaInst";
+        }
+        else if (llvm::isa<llvm::LoadInst>(instruction))
+        {
+            llvm::outs() << "LoadInst";
+        }
+        else if (llvm::isa<llvm::StoreInst>(instruction))
+        {
+            llvm::outs() << "StoreInst";
+        }
+
+        // Arithmetic
+        else if (llvm::isa<llvm::BinaryOperator>(instruction))
+        {
+            llvm::outs() << "BinaryOperator";
+        }
+        else if (llvm::isa<llvm::UnaryOperator>(instruction))
+        {
+            llvm::outs() << "UnaryOperator";
+        }
+
+        // Comparisons
+        else if (llvm::isa<llvm::ICmpInst>(instruction))
+        {
+            llvm::outs() << "ICmpInst";
+        }
+        else if (llvm::isa<llvm::FCmpInst>(instruction))
+        {
+            llvm::outs() << "FCmpInst";
+        }
+
+        // Control Flow
+        else if (llvm::isa<llvm::BranchInst>(instruction))
+        {
+            llvm::outs() << "BranchInst";
+        }
+        else if (llvm::isa<llvm::SwitchInst>(instruction))
+        {
+            llvm::outs() << "SwitchInst";
+        }
+        else if (llvm::isa<llvm::ReturnInst>(instruction))
+        {
+            llvm::outs() << "ReturnInst";
+        }
+        else if (llvm::isa<llvm::IndirectBrInst>(instruction))
+        {
+            llvm::outs() << "IndirectBrInst";
+        }
+
+        // Calls
+        else if (llvm::isa<llvm::CallInst>(instruction))
+        {
+            llvm::outs() << "CallInst";
+        }
+        else if (llvm::isa<llvm::InvokeInst>(instruction))
+        {
+            llvm::outs() << "InvokeInst";
+        }
+        else if (llvm::isa<llvm::CallBrInst>(instruction))
+        {
+            llvm::outs() << "CallBrInst";
+        }
+
+        // Memory
+        else if (llvm::isa<llvm::GetElementPtrInst>(instruction))
+        {
+            llvm::outs() << "GetElementPtrInst";
+        }
+        else if (llvm::isa<llvm::PHINode>(instruction))
+        {
+            llvm::outs() << "PHINode";
+        }
+        else if (llvm::isa<llvm::SelectInst>(instruction))
+        {
+            llvm::outs() << "SelectInst";
+        }
+
+        // Casts
+        else if (llvm::isa<llvm::CastInst>(instruction))
+        {
+            llvm::outs() << "CastInst";
+        }
+
+        // Exception Handling
+        else if (llvm::isa<llvm::LandingPadInst>(instruction))
+        {
+            llvm::outs() << "LandingPadInst";
+        }
+        else if (llvm::isa<llvm::ResumeInst>(instruction))
+        {
+            llvm::outs() << "ResumeInst";
+        }
+
+        // Atomics
+        else if (llvm::isa<llvm::AtomicCmpXchgInst>(instruction))
+        {
+            llvm::outs() << "AtomicCmpXchgInst";
+        }
+        else if (llvm::isa<llvm::AtomicRMWInst>(instruction))
+        {
+            llvm::outs() << "AtomicRMWInst";
+        }
+        else if (llvm::isa<llvm::FenceInst>(instruction))
+        {
+            llvm::outs() << "FenceInst";
+        }
+
+        // Vector
+        else if (llvm::isa<llvm::ShuffleVectorInst>(instruction))
+        {
+            llvm::outs() << "ShuffleVectorInst";
+        }
+        else if (llvm::isa<llvm::ExtractElementInst>(instruction))
+        {
+            llvm::outs() << "ExtractElementInst";
+        }
+        else if (llvm::isa<llvm::InsertElementInst>(instruction))
+        {
+            llvm::outs() << "InsertElementInst";
+        }
+
+        else
+        {
+            llvm::outs() << "Unknown";
+        }
+
         llvm::outs() << "\n";
     }
 
