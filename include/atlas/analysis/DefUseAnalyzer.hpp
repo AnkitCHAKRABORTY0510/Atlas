@@ -4,9 +4,7 @@
 #include <llvm/IR/Module.h>
 #include <llvm/IR/User.h>
 
-namespace atlas::analysis
-{
-
+namespace atlas::analysis{
     class DefUseAnalyzer{
         public:
             void analyze(const ::llvm::Module& module);
