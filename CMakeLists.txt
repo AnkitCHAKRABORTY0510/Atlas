@@ -28,6 +28,10 @@ add_executable(atlas
     src/analysis/InstructionAnalyzer.cpp
     src/analysis/DefUseAnalyzer.cpp
     src/analysis/CFGBuilder.cpp
+    src/analysis/DominatorAnalysis.cpp
+    src/analysis/DominatorPrinter.cpp
+    src/analysis/DominatorTree.cpp
+    src/analysis/DominatorTreePrinter.cpp
     
     src/graph/CFGPrinter.cpp
     src/graph/ControlFlowGraph.cpp
